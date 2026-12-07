@@ -2,14 +2,110 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=home.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mengalihkan ke Portofolio Arya Hidayat...</title>
-  <script>
-    window.location.replace("home.html");
-  </script>
+  <title>Arya Hidayat — Memuat...</title>
+  <!-- Fallback jika JavaScript nonaktif -->
+  <meta http-equiv="refresh" content="2; url=home.html" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    .loader-wrapper {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Cincin luar yang berputar */
+    .spinner-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #e2e8f0;
+      border-top-color: #2563eb;
+      border-right-color: #3b82f6;
+      animation: spin 1s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+    }
+
+    /* Logo tengah dengan efek denyut halus */
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #2563eb;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: fadeText 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.94); }
+    }
+
+    @keyframes fadeText {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-  <p>Mengalihkan ke <a href="home.html">home.html</a>...</p>
+
+  <div class="loader-wrapper">
+    <div class="spinner-ring"></div>
+    <!-- Jika punya file gambar/SVG logo di folder assets, ganti teks AH di bawah dengan:
+         <img src="assets/logo.svg" alt="Logo" style="width: 38px; height: 38px;" /> -->
+    <div class="logo-badge">AH</div>
+  </div>
+
+  <p class="loading-text">Memuat Portofolio...</p>
+
+  <script>
+    // Jeda 1.5 detik agar animasi terlihat sebelum pindah ke home.html
+    setTimeout(function () {
+      window.location.replace("home.html");
+    }, 1500);
+  </script>
+
 </body>
 </html>
