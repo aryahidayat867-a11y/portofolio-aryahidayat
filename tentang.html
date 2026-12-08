@@ -6,8 +6,89 @@
 <title>Arya Hidayat Fattahul Alim – Network & Electronics Specialist</title>
 <link rel="stylesheet" href="assets/plugins/fonts/inter-jetbrains-mono.css">
 <link rel="stylesheet" href="assets/css/tentang.css">
+<style>
+  #page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #0b1120;
+    color: #e2e8f0;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+
+  #page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .loader-ring-wrap {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid rgba(148, 163, 184, 0.2);
+    border-top-color: #38bdf8;
+    border-right-color: #22d3ee;
+    animation: loaderSpin 0.9s linear infinite;
+  }
+
+  .loader-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: #38bdf8;
+    animation: loaderPulse 1.4s ease-in-out infinite;
+  }
+
+  .loader-label {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  @keyframes loaderSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes loaderPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.94); }
+  }
+</style>
 </head>
 <body>
+<div id="page-loader" aria-hidden="true">
+  <div class="loader-ring-wrap">
+    <div class="loader-ring"></div>
+    <div class="loader-mark">AH</div>
+  </div>
+  <span class="loader-label">Memuat Profil...</span>
+</div>
+
 <header class="site-head">
   <div class="wrap nav">
     <a class="brand" href="home.html">Arya Hidayat Fattahul Alim</a>
@@ -136,6 +217,27 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
+
+    function hideLoader() {
+      loader.classList.add("is-hidden");
+    }
+
+    if (document.readyState === "complete") {
+      setTimeout(hideLoader, 250);
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(hideLoader, 250);
+      });
+    }
+
+    // Batas aman maksimal 3 detik agar tidak pernah tertahan jika ada aset eksternal lambat
+    setTimeout(hideLoader, 3000);
+  })();
+</script>
 <script src="assets/js/tentang.js" defer></script>
 </body>
 </html>
